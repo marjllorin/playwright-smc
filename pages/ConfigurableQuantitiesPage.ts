@@ -244,8 +244,18 @@ async saveConfigurableQuantity(): Promise<void> {
 async expectFormValues(description: string, unit: string, allowDecimal: boolean, promptQuantity: boolean): Promise<void> {
   await expect(this.descriptionInput).toHaveValue(description);
   await expect(this.unitDescriptionInput).toHaveValue(unit);
-  await expect(this.setAllowDecimal(allowDecimal));
-  await expect(this.setPromptForQuantity(promptQuantity));
+
+  if (allowDecimal) {
+    await expect(this.allowDecimalCheckbox).toBeChecked();
+  } else {
+    await expect(this.allowDecimalCheckbox).not.toBeChecked();
+  }
+
+  if (promptQuantity) {
+    await expect(this.promptForQtyCheckbox).toBeChecked();
+  } else {
+    await expect(this.promptForQtyCheckbox).not.toBeChecked();
+  }
 }
  
   async expectSuccessMessage(): Promise<void> {

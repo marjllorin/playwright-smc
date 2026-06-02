@@ -91,8 +91,8 @@ test('Scenario 5: Create Configurable Quantities text fields are case-sensitive'
   await configurableQuantitiesPage.fillConfigurableQuantityForm(
     'TESTDESC3',
     'TESTUNIT3',
-    false,
-    false
+    true,
+    true
   );
   await configurableQuantitiesPage.saveConfigurableQuantity();
   await configurableQuantitiesPage.expectSuccessMessage();
@@ -128,15 +128,15 @@ test('Scenario 7: Edit Configurable Quantity details - Select Undo button', asyn
 
   await configurableQuantitiesPage.verifyConfigurableQuantitiesPageLoaded();
 
-  await configurableQuantitiesPage.selectConfigurableQuantityByDescription('aaa');
+  await configurableQuantitiesPage.selectConfigurableQuantityByDescription('Editeddesc2');
   await configurableQuantitiesPage.clickEdit();
 
-  await configurableQuantitiesPage.fillConfigurableQuantityEditForm('Editdesc3', 'testunit3', true, true);
+  await configurableQuantitiesPage.fillConfigurableQuantityEditForm('testdesc2', 'testunit2', true, true);
   await configurableQuantitiesPage.clickUndo();
   await configurableQuantitiesPage.expectEditPage();
 
   // Verify form fields reverted back to original values
-  await configurableQuantitiesPage.expectFormValues('testdesc3', 'testunit3', false, false);
+  await configurableQuantitiesPage.expectFormValues('Editeddesc2', 'editunit2', true, false);
 
 });
 
